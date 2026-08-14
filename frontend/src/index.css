@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1b2a8a;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  font-family: 'Noto Sans Lao', 'Noto Sans', system-ui, sans-serif;
+  /* Correct line spacing so Lao Unicode diacritics are not clipped */
+  line-height: 1.6;
+}
+
+/* Lao script needs a little more vertical breathing room */
+:lang(lo),
+.lang-lo {
+  line-height: 1.75;
+}
+
+@layer components {
+  /* Large, touch-friendly primary button (min height ~48px) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 font-semibold
+           transition-all duration-200 active:scale-[0.98] disabled:opacity-50
+           disabled:pointer-events-none min-h-[48px] text-base;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white shadow-card hover:bg-brand-600;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-brand-700 border-2 border-brand-200 hover:border-brand-400;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100;
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-base
+           outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100
+           placeholder:text-slate-400;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-slate-700 mb-1.5;
+  }
+}
+
+/* Hide scrollbars for horizontal chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Simple fade/slide for step transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
